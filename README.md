@@ -48,6 +48,33 @@ python -m src.preprocessing
 
 The resulting Parquet file contains the extracted text chunks along with their document identifiers and associated metadata.
 
+
+### 2. Embedding generation
+
+The embedding pipeline generates multilingual embeddings for the preprocessed document chunks and a predefined set of retrieval queries using [Qwen3-Embedding-8B](https://huggingface.co/Qwen/Qwen3-Embedding-8B).
+Document chunks and queries are encoded using the same model.
+All embeddings are L2-normalized and stored as 4096-dimensional vectors.
+
+Run:
+
+```bash
+python -m src.embeddings
+```
+
+**Input:**
+
+- `data/chunks/preprocessed_chunks.parquet`
+- `data/queries/queries.csv`
+
+**Output:**
+
+- `data/embeddings/Qwen3-Embedding-8B/chunks/batch_*.parquet`
+- `data/embeddings/Qwen3-Embedding-8B/queries.parquet`
+
+Chunk embeddings are saved in Parquet checkpoints. If generation is interrupted, rerunning the command resumes from the last saved checkpoint, skipping previously embedded chunks.
+
+The model automatically selects CUDA, MPS or CPU depending on hardware availability. Model and inference parameters, including batch size and checkpoint size, are defined in `src/embeddings/config.py`.
+
 ## Team
 
 - Oskar Wachek (oskar.wachek@epfl.ch)
