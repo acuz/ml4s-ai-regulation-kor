@@ -73,7 +73,38 @@ python -m src.embeddings
 
 Chunk embeddings are saved in Parquet checkpoints. If generation is interrupted, rerunning the command resumes from the last saved checkpoint, skipping previously embedded chunks.
 
-The model automatically selects CUDA, MPS or CPU depending on hardware availability. Model and inference parameters, including batch size and checkpoint size, are defined in `src/embeddings/config.py`.
+Query embeddings are stored separately and can be reused across runs, provided that the queries and embedding model configuration remain unchanged.
+
+Model and inference parameters, including batch size and checkpoint size, are defined in `src/embeddings/config.py`.
+
+### 3. Semantic retrieval
+
+The retrieval pipeline identifies potentially relevant passages by computing the cosine similarity between the query and document chunk embeddings.
+
+For each query, the top-k most similar chunks are retrieved. The retrieved passages are then deduplicated by chunk ID to create a set of candidate passages for subsequent classification.
+
+Run:
+
+```bash
+python -m src.retrieval
+```
+
+**Input:**
+
+- `data/chunks/preprocessed_chunks.parquet`
+- `data/embeddings/Qwen3-Embedding-8B/chunks/*`
+- `data/embeddings/Qwen3-Embedding-8B/queries/queries.parquet`
+
+**Output:**
+
+- `data/retrieval/retrieval_results.parquet`
+- `data/retrieval/candidates.parquet`
+
+The retrieval results contain the query and chunk ids, cosine similarity scores and retrieval ranks.
+
+The candidates dataset contains unique retrieved passages, aggregated retrieval statistics and the original document metadata.
+
+The number of retrieved passages per query is defined by `TOP_K` in `src/retrieval/config.py`.
 
 ## Team
 

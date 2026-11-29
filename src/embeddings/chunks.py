@@ -14,9 +14,9 @@ def generate_chunk_embeddings(model):
 
     chunks = pd.read_parquet(input_path, columns=['doc_id', 'chunk_id', 'text'])
 
+    total_chunks = len(chunks)
     processed, checkpoint_idx = get_checkpoint_state(checkpoint_dir)
     chunks = chunks.loc[~chunks['chunk_id'].isin(processed)].reset_index(drop=True)
-    total_chunks = len(chunks)
     print(f'Total chunks:       {total_chunks:,}')
     print(f'Already processed:  {len(processed):,}')
     print(f'Remaining chunks:   {len(chunks):,}\n')

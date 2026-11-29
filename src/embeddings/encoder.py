@@ -2,18 +2,7 @@ import numpy as np
 import torch
 from sentence_transformers import SentenceTransformer
 from typing import Optional
-from ..config import MODELS_DIR
-
-def get_device() -> str:
-    """Select the best available device."""
-
-    if torch.cuda.is_available():
-        return 'cuda'
-
-    if torch.backends.mps.is_available():
-        return 'mps'
-
-    return 'cpu'
+from src.config import MODELS_DIR, get_device
 
 
 def load_model(model_name: str, device: Optional[str]=None, max_seq_length: Optional[int]=None) -> SentenceTransformer:
@@ -47,5 +36,5 @@ def embed_queries(model: SentenceTransformer, queries: list[str], batch_size: in
         batch_size=batch_size,
         normalize_embeddings=True,
         convert_to_numpy=True,
-        show_progress_bar=False,
+        show_progress_bar=True,
     ).astype(np.float32, copy=False)

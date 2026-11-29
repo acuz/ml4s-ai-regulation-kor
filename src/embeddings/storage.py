@@ -27,19 +27,3 @@ def get_checkpoint_state(checkpoint_dir: Path) -> tuple[set[str], int]:
     checkpoint_idx = max((int(path.stem.split('_')[-1]) for path in checkpoint_files ), default=-1) + 1
 
     return processed_chunks, checkpoint_idx
-
-
-def load_embeddings(checkpoint_dir: Path) -> pd.DataFrame:
-    """Load and concatenate all embedding checkpoints."""
-
-    files = sorted(checkpoint_dir.rglob('batch_*.parquet'))
-
-    if not files:
-        raise FileNotFoundError(f'No embedding checkpoints in {checkpoint_dir}')
-    
-    df = pd.concat([pd.read_parquet(path) for path in files], ignore_index=True)
-
-    if not df['chunk_id'].is_unique:
-        raise ValueError('Duplicate chunk IDs in embeddings')
-
-    return df
