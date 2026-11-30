@@ -5,6 +5,7 @@ import os
 import re
 import requests
 from collections import Counter, defaultdict
+import matplotlib.pyplot as plt
 
 
 def dimensionality_reduction(embeddings, final_components = 5, method = "PCA", perplexity = 30):
@@ -80,7 +81,7 @@ def display_clusters(labels, original_chunks, n_examples = 5, show = True):
         for cluster_id in range(max_cluster+1): #skips -1
      
             print(f"Cluster {cluster_id}: {len(cluster_dict[cluster_id])} chunks")
-            for sentence in pd.Series(cluster_dict[cluster_id]).sample( n_examples):
+            for sentence in pd.Series(cluster_dict[cluster_id]).sample( min(n_examples, len(cluster_dict[cluster_id]))):
                 print(sentence)
                 print("\n")
             print("------")
@@ -132,7 +133,7 @@ def LLM_cluster_label(labels, original_chunks, api_key, instruction = "", max_to
         if model == "zai-org/GLM-5.3-Flash":
             request_body["reasoning_effort"] = "low"
         response = requests.post(
-                f"{RCP_BASE_URL}/chat/completions",
+                "https://inference.rcp.epfl.ch/v1/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}"},
                 json=request_body,
                 timeout=120,
