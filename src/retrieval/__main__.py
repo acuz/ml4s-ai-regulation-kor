@@ -26,7 +26,7 @@ def main():
     print(f'Similarity matrix shape: {similarity_matrix.shape}')
 
     retrieval_results = retrieve_top_k(chunk_embeddings, query_embeddings, similarity_matrix, k=TOP_K)
-    candidates = get_candidates(retrieval_results, chunks)
+    candidates = get_candidates(retrieval_results, chunks, chunk_embeddings)
 
     RETRIEVAL_DIR.mkdir(parents=True, exist_ok=True)
     retrieval_results.to_parquet(RETRIEVAL_DIR / 'retrieval_results.parquet', index=False)

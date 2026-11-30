@@ -38,7 +38,7 @@ def retrieve_top_k(chunk_embeddings: pd.DataFrame, query_embeddings: pd.DataFram
     return pd.concat(results, ignore_index=True)
 
 
-def get_candidates(retrieval_results: pd.DataFrame, chunks: pd.DataFrame) -> pd.DataFrame:
+def get_candidates(retrieval_results: pd.DataFrame, chunks: pd.DataFrame, chunk_embeddings: pd.DataFrame) -> pd.DataFrame:
     """Aggregate retrieval matches into unique candidate passages."""
 
     candidates = (
@@ -51,6 +51,12 @@ def get_candidates(retrieval_results: pd.DataFrame, chunks: pd.DataFrame) -> pd.
             best_rank=('rank', 'min'),
         )
         .merge(chunks, on='chunk_id', how='left', validate='one_to_one')
+        .merge(
+            chunk_embeddings[['chunk_id', 'embedding']],
+            on='chunk_id',
+            how='left',
+            validate='one_to_one',
+        )
         .sort_values('max_similarity', ascending=False).reset_index(drop=True)
     )
 
