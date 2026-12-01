@@ -69,7 +69,7 @@ python -m src.embeddings
 **Output:**
 
 - `data/embeddings/Qwen3-Embedding-8B/chunks/batch_*.parquet`
-- `data/embeddings/Qwen3-Embedding-8B/queries.parquet`
+- `data/embeddings/Qwen3-Embedding-8B/queries/queries.parquet`
 
 Chunk embeddings are saved in Parquet checkpoints. If generation is interrupted, rerunning the command resumes from the last saved checkpoint, skipping previously embedded chunks.
 
@@ -104,7 +104,19 @@ The retrieval results contain the query and chunk ids, cosine similarity scores 
 
 The candidates dataset contains unique retrieved passages, aggregated retrieval statistics and the original document metadata.
 
-The number of retrieved passages per query is defined by `TOP_K` in `src/retrieval/config.py`.
+The standard run uses `TOP_K` (currently 500) from `src/retrieval/config.py`.
+
+#### Sensitivity analysis
+
+Pass the cutoffs you want to compare from the same embeddings:
+
+```bash
+python -m src.retrieval --k 100 250 500 1000
+```
+
+Each cutoff writes `retrieval_results.parquet` and `candidates.parquet` under `data/retrieval/sensitivity/k_<k>/`. For example, use `data/retrieval/sensitivity/k_250/candidates.parquet` as the candidate input at k=250. 
+
+The sweep ranks each query once up to the largest requested k. For each cutoff, it keeps matches with `rank <= k` and recomputes the candidate statistics from those matches. If k exceeds the number of available chunks, that cutoff includes every chunk per query.
 
 ## Team
 
