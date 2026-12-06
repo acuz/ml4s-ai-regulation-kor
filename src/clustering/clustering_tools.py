@@ -54,6 +54,23 @@ def DBSCAN_embeddings(embeddings, eps = 0.5, min_samples = 5, _metric = "cosine"
 
     return DBSCAN_clustering.labels_
 
+def HDBSCAN_embeddings(embeddings, min_samples = 5, _metric = "cosine"):
+    '''
+    Performs HDBSCAN
+    
+    Parameters:
+    embeddings: numpy array after reduction of dimensions, of shape n x d_reduced, n - number of chunks, d_reduced - number of reduced dimensions
+    min_samples: int, minimum number of samples to create a cluster (otherwise points are standalone)
+
+    Output:
+    labels: numpy array of labels [0-k] for the data (-1 means no cluster given)
+    '''
+
+    HDBSCAN_clustering = sklearn.cluster.HDBSCAN(min_cluster_size=min_samples, metric = _metric).fit(embeddings)
+
+
+    return HDBSCAN_clustering.labels_
+
     
 
 def display_clusters(labels, original_chunks, n_examples = 5, show = True):

@@ -1,4 +1,4 @@
-from clustering.clustering_tools import dimensionality_reduction, DBSCAN_embeddings, display_clusters, LLM_cluster_label, \
+from clustering_tools import dimensionality_reduction, DBSCAN_embeddings, HDBSCAN_embeddings, display_clusters, LLM_cluster_label, \
     explained_variance, k_distance_plot, dbscan_eps_sweep
 import numpy as np
 import pandas as pd
@@ -10,7 +10,8 @@ import pickle
 def parse_args() -> Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dimensions", type=int, required=True)
-    parser.add_argument("--eps", type=float, required = True)
+    parser.add_argument("--method", type = str, default = "DBSCAN") #DBSCAN or HDBSCAN
+    parser.add_argument("--eps", type=float, default = 0.024)
     parser.add_argument("--min_samples", type=int, default = 5)
     parser.add_argument("--only_label", type = int, default = 0)
 
@@ -26,7 +27,7 @@ if __name__ == "__main__":
 
     _RCP_API_KEY =  os.getenv('_RCP_API_KEY')
 
-    
+    _RCP_API_KEY="sk-4OXKExr0TKIp6RazpowDYA"
     
     if not args.only_label:
 
@@ -39,8 +40,13 @@ if __name__ == "__main__":
 
         reduced_embeddings = dimensionality_reduction(embeddings, args.dimensions, "PCA")
 
-        clusters =  DBSCAN_embeddings(reduced_embeddings, eps = args.eps, min_samples=args.min_samples)
+        if args.method == "DBSCAN":
 
+
+            clusters =  DBSCAN_embeddings(reduced_embeddings, eps = args.eps, min_samples=args.min_samples)
+
+        elif args.method == "HDBSCAN":
+            clusters = HDBSCAN_embeddings(reduced_embeddings, min_samples=args.min_samples)
         chunk_df["cluster"] = clusters
 
         chunk_df.to_parquet("results/labeled_chunks.parquet")
@@ -52,8 +58,8 @@ if __name__ == "__main__":
         clusters = chunk_df["cluster"]
 
     # Change the prompt here
-    #prompt = "Based on the following sentences from legal documents, describe each set of sentences in single sentence or phrase." \
-     #   " For example if the sentences all mention copyright, output 'Copyright issues'"
+    prompt = "Based on the following sentences from legal documents, describe each set of sentences in single sentence or phrase." \
+        " For example if the sentences all mention copyright, output 'Copyright issues'"
 
     prompt = """You are an expert in AI law and policy. You are helping build a taxonomy of the
         REGULATORY DIMENSIONS of artificial intelligence: the distinct issues, activities, risks,
