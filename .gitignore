@@ -1,3 +1,5 @@
+notebooks/plots
+
 # Data
 /data/*
 !/data/raw/

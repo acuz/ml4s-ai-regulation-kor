@@ -27,15 +27,32 @@ def main():
         '--k', type=int, nargs='+', metavar='K',
         help=f'Positive cutoffs for a sensitivity run. Omit to run the project default (k={TOP_K}).',
     )
+    parser.add_argument('--chunks-file', type=Path, default=CHUNKS_DIR / 'preprocessed_chunks.parquet')
+    parser.add_argument('--chunk-embeddings', type=Path)
+    parser.add_argument('--query-embeddings', type=Path)
+    parser.add_argument('--output-dir', type=Path)
+
     args = parser.parse_args()
     if args.k is not None and min(args.k) < 1:
         parser.error('--k values must be positive integers')
     cutoffs = sorted(set(args.k)) if args.k is not None else [TOP_K]
 
     embeddings_dir = EMBEDDINGS_DIR / Path(MODEL_NAME).name
-    chunks = pd.read_parquet(CHUNKS_DIR / 'preprocessed_chunks.parquet')
-    chunk_embeddings = pd.read_parquet(embeddings_dir / 'chunks')
-    query_embeddings = pd.read_parquet(embeddings_dir / 'queries' / 'queries.parquet')
+    dirname = args.chunks_file.stem.removeprefix('preprocessed_')
+
+    chunk_embeddings_path = args.chunk_embeddings
+    if chunk_embeddings_path is None:
+        chunk_embeddings_path = embeddings_dir / dirname
+
+    query_embeddings_path = args.query_embeddings
+    if query_embeddings_path is None:
+        query_embeddings_path = embeddings_dir / 'queries' / 'queries.parquet'
+
+    output_root = args.output_dir if args.output_dir is not None else RETRIEVAL_DIR / dirname
+
+    chunks = pd.read_parquet(args.chunks_file)
+    chunk_embeddings = pd.read_parquet(chunk_embeddings_path)
+    query_embeddings = pd.read_parquet(query_embeddings_path)
 
     assert chunks['chunk_id'].is_unique
     assert chunk_embeddings['chunk_id'].is_unique
@@ -53,7 +70,7 @@ def main():
     for k in cutoffs:
         results = ranked_matches.loc[ranked_matches['rank'] <= k]
         candidates = get_candidates(results, chunks, chunk_embeddings)
-        output_dir = RETRIEVAL_DIR if args.k is None else RETRIEVAL_DIR / 'sensitivity' / f'k_{k}'
+        output_dir = output_root if args.k is None else output_root / f'k_{k}'
         save_results(results, candidates, output_dir)
         print(f'k={k}: {len(results):,} retrieval matches, {len(candidates):,} unique candidates')
         print(f'Results saved to {output_dir}')
