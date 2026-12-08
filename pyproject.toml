@@ -1,0 +1,10 @@
+[project]
+name = "ml4s-ai-regulation-kor"
+version = "0.1.0"
+dynamic = ["dependencies"]
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
