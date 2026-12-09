@@ -5,6 +5,7 @@ import argparse
 import os
 from pathlib import Path
 from argparse import Namespace
+from collection import Counter
 
 def parse_args() -> Namespace:
     parser = argparse.ArgumentParser()
@@ -76,8 +77,13 @@ if __name__ == "__main__":
     
     cluster_descriptions = LLM_cluster_label(clusters, texts, _RCP_API_KEY, instruction=prompt)
 
-    cluster_description_df = pd.DataFrame({"cluster_id" : list(cluster_descriptions.keys()), 'label' : list(cluster_descriptions.values())})
     
+
+    cluster_description_df = pd.DataFrame({"cluster_id" : list(cluster_descriptions.keys()), 'label' : list(cluster_descriptions.values())})
+    cluster_counter = Counter(clusters)
+    cluster_description_df["chunks_per_cluster"] = cluster_description_df.cluster_id.map(cluster_counter)
+
+
     cluster_description_df.to_csv(output_dir + "/cluster_descriptions.csv")
 
 

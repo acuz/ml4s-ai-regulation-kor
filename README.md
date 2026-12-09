@@ -49,7 +49,7 @@ python -m src.cluster_labeling
 
 **Output:**
 
-- `data/clustering/cluster_descriptions.csv`
+- `data/cluster_labeling/cluster_descriptions.csv`
 
 
 ## Team
