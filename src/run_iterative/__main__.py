@@ -30,7 +30,7 @@ def main():
 
     case = args.chunks_file.stem.removeprefix('preprocessed_')
     output_dir = ITERATIVE_DIR / case
-    output_dir.mkdir(parents=True, exist_ok=False)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     queries = pd.read_csv(QUERIES_DIR / 'queries.csv')
 

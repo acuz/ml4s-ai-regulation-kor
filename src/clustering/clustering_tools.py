@@ -6,7 +6,8 @@ import re
 import requests
 from collections import Counter, defaultdict
 import matplotlib.pyplot as plt
-
+import time
+from tqdm import tqdm
 
 def dimensionality_reduction(embeddings, final_components = 5, method = "PCA", perplexity = 30):
     '''
@@ -128,33 +129,43 @@ def LLM_cluster_label(labels, original_chunks, api_key, instruction = "", max_to
     cluster_dict = display_clusters(labels, original_chunks, show = False)
     cluster_description_dict = {}
     
-    for cluster_id, chunks in cluster_dict.items():
+    for cluster_id, chunks in tqdm(cluster_dict.items(), desc='Labelling clusters'):
 
         chunks_together = ""
         for chunk in chunks:
             chunks_together += str(chunk) + "\n"
 
         request_body = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": instruction},
-            {
-                "role": "user",
-                "content": f"These chunks are the basis for description: \n {chunks_together}"[:max_char],
-            },
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-            
-    }
+            "model": model,
+            "messages": [
+                {"role": "system", "content": instruction},
+                {
+                    "role": "user",
+                    "content": f"These chunks are the basis for description: \n {chunks_together}"[:max_char],
+                },
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+                
+        }
+
         if model == "zai-org/GLM-5.3-Flash":
             request_body["reasoning_effort"] = "low"
-        response = requests.post(
+        
+        for _ in range(5):
+            response = requests.post(
                 "https://inference.rcp.epfl.ch/v1/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}"},
                 json=request_body,
                 timeout=120,
             )
+
+            if response.status_code != 429:
+                break
+
+            wait = int(response.headers.get("Retry-After") or 60) + 5
+            print(f"Rate limited. Retrying in {wait}s...", flush=True)
+            time.sleep(wait)
         
         response.raise_for_status()
         payload = response.json()
@@ -162,14 +173,5 @@ def LLM_cluster_label(labels, original_chunks, api_key, instruction = "", max_to
         corrected = payload["choices"][0]["message"]["content"].strip()
 
         cluster_description_dict[cluster_id] = corrected
-
+        time.sleep(6)
     return cluster_description_dict
-
-        
-
-
-    
-
-
-
-
