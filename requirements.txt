@@ -1,0 +1,12 @@
+bs4
+IProgress
+ipykernel
+ipywidgets
+ml4s-ai-regulation-kor
+pandas
+pip
+pyarrow
+python-dotenv
+requests
+sentence-transformers
+pymupdf

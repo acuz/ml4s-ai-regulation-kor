@@ -1,0 +1,5 @@
+MODEL_NAME = "Qwen/Qwen3-Embedding-8B"
+BATCH_SIZE = 4
+MAX_SEQ_LENGTH = None
+
+CHECKPOINT_SIZE = 500

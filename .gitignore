@@ -1,5 +1,15 @@
-# Large or raw data stays out of git (large files live in the shared data folder)
-data/raw/
+notebooks/plots
+
+# Data
+/data/*
+!/data/raw/
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Large data stays out of git (large files live in the shared data folder)
 data/large/
 data/shared/
 scholarship_openalex.jsonl
