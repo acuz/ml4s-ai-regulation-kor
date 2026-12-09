@@ -85,6 +85,7 @@ The retrieval pipeline identifies potentially relevant passages by computing the
 
 For each query, the top-k most similar chunks are retrieved. The retrieved passages are then deduplicated by chunk ID to create a set of candidate passages for subsequent classification.
 
+```bash
 python -m src.retrieval
 ```
 
