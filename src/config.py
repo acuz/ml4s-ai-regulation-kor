@@ -11,6 +11,7 @@ EMBEDDINGS_DIR = DATA_DIR / 'embeddings'
 QUERIES_DIR = DATA_DIR / 'queries'
 PREDICTIONS_DIR = DATA_DIR / 'predictions'
 RETRIEVAL_DIR = DATA_DIR / 'retrieval'
+ITERATIVE_DIR = RETRIEVAL_DIR.parent / 'iterative'
 
 MODELS_DIR = PROJECT_ROOT / 'models'
 MODELS_DIR.mkdir(exist_ok=True)

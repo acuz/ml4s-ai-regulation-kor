@@ -21,13 +21,9 @@ if __name__ == "__main__":
 
     args = parse_args()
 
-    input_path = args.input_path
-    if input_path == None:
-        input_path = "data/retrieval/candidates.parquet" 
-
-    output_dir = args.output_dir
-    if output_dir == None:
-        output_dir =  "data/clustering"
+    input_path = args.input_path or Path("data/retrieval/candidates.parquet")
+    output_dir = args.output_dir or Path("data/clustering")
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     
     chunk_df = pd.read_parquet(input_path)
@@ -47,8 +43,7 @@ if __name__ == "__main__":
 
     chunk_df["cluster"] = clusters
 
-    chunk_df.to_parquet(output_dir + "/labeled_chunks.parquet")
-    
+    chunk_df.to_parquet(output_dir / "labeled_chunks.parquet")    
 
 
 

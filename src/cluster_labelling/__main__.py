@@ -5,7 +5,9 @@ import argparse
 import os
 from pathlib import Path
 from argparse import Namespace
-from collection import Counter
+from collections import Counter
+from dotenv import load_dotenv
+
 
 def parse_args() -> Namespace:
     parser = argparse.ArgumentParser()
@@ -21,15 +23,12 @@ if __name__ == "__main__":
 
     args = parse_args()
 
-    input_path = args.input_path
-    if input_path == None:
-        input_path = "data/clustering/labeled_chunks.parquet" 
-
-    output_dir = args.output_dir
-    if output_dir == None:
-        output_dir =  "data/cluster_labeling"
+    input_path = args.input_path or Path("data/clustering/labeled_chunks.parquet")
+    output_dir = args.output_dir or Path("data/cluster_labeling")
+    output_dir.mkdir(parents=True, exist_ok=True)
     
 
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     _RCP_API_KEY =  os.getenv('_RCP_API_KEY')
 
     
@@ -84,8 +83,7 @@ if __name__ == "__main__":
     cluster_description_df["chunks_per_cluster"] = cluster_description_df.cluster_id.map(cluster_counter)
 
 
-    cluster_description_df.to_csv(output_dir + "/cluster_descriptions.csv")
-
+    cluster_description_df.to_csv(output_dir / "cluster_descriptions.csv", index=False)
 
 
 
