@@ -10,3 +10,6 @@ python-dotenv
 requests
 sentence-transformers
 pymupdf
+argparse
+matplotlib
+sklearn

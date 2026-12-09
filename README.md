@@ -9,6 +9,8 @@ and aggregation choices.
 
 The data sources are described in [data/README.md](data/README.md).
 
+
+
 ## Installation
 
 Run all terminal commands from the repository root. Use a Python version compatible with the project dependencies.
@@ -83,9 +85,6 @@ The retrieval pipeline identifies potentially relevant passages by computing the
 
 For each query, the top-k most similar chunks are retrieved. The retrieved passages are then deduplicated by chunk ID to create a set of candidate passages for subsequent classification.
 
-Run:
-
-```bash
 python -m src.retrieval
 ```
 
@@ -117,6 +116,49 @@ python -m src.retrieval --k 100 250 500 1000
 Each cutoff writes `retrieval_results.parquet` and `candidates.parquet` under `data/retrieval/sensitivity/k_<k>/`. For example, use `data/retrieval/sensitivity/k_250/candidates.parquet` as the candidate input at k=250. 
 
 The sweep ranks each query once up to the largest requested k. For each cutoff, it keeps matches with `rank <= k` and recomputes the candidate statistics from those matches. If k exceeds the number of available chunks, that cutoff includes every chunk per query.
+
+
+### 4. Chunk clustering
+
+The clustering pipeline gathers thematically similar chunks together, based on the previously generated embeddings.
+
+Using a chosen method (DBSCAN or HDBSCAN) and parameters (minimum number of passages in a cluster and eps), the chunks are clustered.
+
+After running the previous part of the pipeline, user has to inspect the graphs in the `src/clustering/clustering_dimension_testing.ipynb` to pick the proper paramaters.
+
+Then run:
+
+```bash
+python -m src.clustering --dimensions m --eps x --min_samples n 
+```
+
+**Input:**
+- `data/retrieval/candidates.parquet`
+
+
+**Output:**
+
+- `data/clustering/labeled_chunks.parquet`
+
+### 5. Cluster labeling
+
+The cluster labeling pipeline labels each cluster to describe the theme which is prevalent in the chunks.
+
+Run:
+
+```bash
+python -m src.cluster_labeling
+```
+
+**Input:**
+- `data/clustering/labeled_chunks.parquet`
+
+
+**Output:**
+
+- `data/cluster_labeling/cluster_descriptions.csv`
+
+
 
 ## Team
 
