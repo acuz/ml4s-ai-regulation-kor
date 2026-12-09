@@ -22,7 +22,7 @@ After running the previous part of the pipeline, user has to inspect the graphs 
 Then run:
 
 ```bash
-python -m src.clustering --eps x --min_samples n
+python -m src.clustering --dimensions m --eps x --min_samples n 
 ```
 
 **Input:**
