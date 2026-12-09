@@ -33,7 +33,7 @@ python -m src.clustering --eps x --min_samples n
 
 - `data/clustering/labeled_chunks.parquet`
 
-### 5. Cluster labeling (NOT SEPARATED FROM THE PREVIOUS PIPELINE YET)
+### 5. Cluster labeling
 
 The cluster labeling pipeline labels each cluster to describe the theme which is prevalent in the chunks.
 
