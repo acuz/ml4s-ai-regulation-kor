@@ -13,3 +13,4 @@ pymupdf
 argparse
 matplotlib
 sklearn
+tqdm
