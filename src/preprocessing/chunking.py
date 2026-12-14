@@ -56,7 +56,14 @@ def heading_kind(line):
 
 # headers, EN OJ L, 12.7.2024 for example
 def is_journal_header(line):
-    """True for the page header of the current official journal format."""
+    """True for the page header of the current official journal format.
+
+    Applies to EU acts published since October 2023, precisely:
+    -  AI Act (2024/1689),
+    - the Digital Omnibus (2026/1744),
+    - the Product Liability Directive (2024/2853).
+
+    It is checked on every PDF page. Other PDFs never match. Older acts, like GDPR, DSA, use a different header, removed by is_old_journal_header()."""
     line = " ".join(line.split())
     line = line.removeprefix("EN ").removesuffix(" EN")
     prefix = "OJ L, "
@@ -72,7 +79,9 @@ def is_journal_header(line):
 
 
 def is_journal_footer(line):
-    """True for the page footer."""
+    """True for the page footer.
+
+    Applies to same PDFs as is_journal_header: the AI Act, the Digital Omnibus and the Product Liability Directive."""
     words = line.split()
 
     if len(words) != 3:

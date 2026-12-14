@@ -14,7 +14,7 @@ Example: Recital (3) of the AI Act, from `data/raw/policy/eu_ai_act_2024_1689_en
 2. **Extract.** `extraction.py` creates a document: `source`, `language`, `document_type` (from the folder: `policy` → `policy_document`) and one
    block per page. For this PDF only, `split_body_and_footnotes` separates the footnotes at the bottom of
    each page, so they do not interrupt the text.
-3. **Cut into passages.** `chunking.py` splits each page into paragraphs. It drops the header and the footer, and recognises the starts of units. 
+3. **Cut into passages.** `chunking.py` splits each page into paragraphs and recognises the starts of units. It drops the header and the footer, which appear in EU acts published since 2023: the AI Act, the Digital Omnibus and the Product Liability Directive.
 4. **Identify.** `chunking.py` gives also the document id and the chunk id.
 5. **Clean.** `cleanup.py` normalizes language labels, drops passages under ten words or for Chinese and Japanese text, under 20 characters without whitespaces. It removes page headers that became passages of their own. Without
    `--one-sentence`, the passages are saved to `data/chunks/preprocessed_chunks.parquet` at this point.
@@ -77,3 +77,7 @@ The output file has the columns `doc_id, chunk_id, chunk_index, text, source, la
 | **Total** | **45,000** | **299,954** |
 
 The file covers 18,869 documents. Of 18,910 documents read, 41 have no chunk left after cleanup, for example abstracts under ten words. Cleanup removed 7,228 short chunks, 73 journal headers and 60 report headers. We don't use `oecd_stri` data source because it contains only numerical statistics, not legal text and `shared_data_staging/scholarship` because it is identical to `scholarship`.
+
+## Future work
+
+There is no single general way to preprocess so many different types of documents. Each source format and each country's legal layout needed its own rules, so there is a room for future work on more general methods, such as trained multilingular sentence splitting, that would need fewer specific rules.
