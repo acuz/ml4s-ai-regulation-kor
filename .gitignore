@@ -12,6 +12,7 @@ dist/
 # Large data stays out of git (large files live in the shared data folder)
 data/large/
 data/shared/
+data/raw/shared_data_staging/
 scholarship_openalex.jsonl
 *.7z
 *.zip

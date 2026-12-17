@@ -42,20 +42,30 @@ Place the raw documents used in the experiment under `data/raw/` and provide the
 
 ### 1. Preprocessing
 
-The preprocessing pipeline extracts text from PDF, HTML and JSONL documents and splits it into chunks for subsequent analysis and embedding generation.
+The preprocessing pipeline reads every source in `data/raw/` and splits the text into one-sentence chunks.
+These are the chunks the later stages use. The sources are:
+- the policy documents,
+- the conference and scholarship abstracts,
+- the EU AI Act in 24 languages,
+- the national AI laws of Brazil, China, Italy, Japan, Korea and Texas.
 
-Run:
+Download the shared data folder (see [data/README.md](data/README.md)) and put it in `data/raw/shared_data_staging/`.
 
 ```bash
-python -m src.preprocessing
+python -m src.preprocessing --one-sentence
 ```
 
 **Input:** `data/raw/`
 
-**Output:** `data/chunks/preprocessed_chunks.parquet`
+**Output:** `data/chunks/preprocessed_sentence_chunks.parquet`: 299,954 sentence chunks from 18,869 documents
 
-The resulting Parquet file contains the extracted text chunks along with their document identifiers and associated metadata.
+The columns are `doc_id, chunk_id, chunk_index, text, source, language, document_type, page, section`. Each
+sentence keeps the `source`, `page` and `section` of the article, recital or abstract it comes from. The IDs
+are SHA-256 hashes of the content, so the same input always gives the same IDs.
 
+Without `--one-sentence`, the command writes the passages that the sentences are split from to
+`data/chunks/preprocessed_chunks.parquet`, one article, recital or abstract per row. The details, including why
+we use sentence chunks, are in [src/preprocessing/README.md](src/preprocessing/README.md).
 
 ### 2. Embedding generation
 

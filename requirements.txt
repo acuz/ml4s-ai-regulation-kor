@@ -4,6 +4,10 @@ numpy
 pandas
 pyarrow
 pymupdf
+argparse
+matplotlib
+sklearn
+tqdm
 python-dotenv
 Requests
 scikit_learn
