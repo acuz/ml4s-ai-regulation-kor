@@ -13,7 +13,7 @@ def run(module, *args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--iterations', type=int, default=10)
+    parser.add_argument('--iterations', type=int, default=3)
     parser.add_argument('--n-descriptions', type=int, default=10)
     parser.add_argument('--k', type=int, default=TOP_K)
     parser.add_argument('--chunks-file', type=Path, default=CHUNKS_DIR / 'preprocessed_chunks.parquet')
@@ -29,7 +29,7 @@ def main():
         parser.error('Invalid iterations, n-queries or k')
 
     case = args.chunks_file.stem.removeprefix('preprocessed_')
-    output_dir = ITERATIVE_DIR / case
+    output_dir = ITERATIVE_DIR / case / args.method.lower()
     output_dir.mkdir(parents=True, exist_ok=True)
 
     queries = pd.read_csv(QUERIES_DIR / 'queries.csv')
