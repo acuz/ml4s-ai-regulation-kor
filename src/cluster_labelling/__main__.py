@@ -28,11 +28,6 @@ if __name__ == "__main__":
     output_dir.mkdir(parents=True, exist_ok=True)
     
 
-    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
-    _RCP_API_KEY =  os.getenv('_RCP_API_KEY')
-
-    
-
     chunk_df = pd.read_parquet(input_path)
     texts = chunk_df["text"]
     embeddings = chunk_df["embedding"]
