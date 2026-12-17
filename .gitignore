@@ -3,6 +3,7 @@ notebooks/plots
 # Data
 /data/*
 !/data/raw/
+!/data/cluster_labelling/
 
 # Python packaging
 *.egg-info/

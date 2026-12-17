@@ -1,0 +1,328 @@
+cluster_id,label,chunks_per_cluster
+-1,Obligations for high-risk AI systems,10176
+318,Distributor and importer obligations for high-risk AI,9
+324,Liability for AI-caused harm,238
+320,Comparative AI regulation across jurisdictions,304
+298,High-risk AI classification rules,12
+281,AI risks and safety concerns,30
+299,NON-SUBSTANTIVE: administrative penalty amounts,29
+313,Conformity assessment of high-risk AI systems,7
+285,Obligations for high-risk AI providers,10
+41,NON-SUBSTANTIVE: article headings,10
+286,Administrative fines for AI Act violations,9
+249,Sanctions for general-purpose AI providers,12
+176,Right to explanation of AI decisions,6
+290,NON-SUBSTANTIVE: administrative penalty amounts,18
+288,NON-SUBSTANTIVE: administrative penalty amounts,10
+119,NON-SUBSTANTIVE: scope of application clause,17
+306,EU database registration of AI systems,7
+153,Conformity assessment for high-risk AI,5
+77,NON-SUBSTANTIVE: EU AI Act subject matter clauses,8
+122,NON-SUBSTANTIVE: scope of application clause,14
+292,NON-SUBSTANTIVE: administrative fine provisions,10
+273,Product manufacturers as AI providers,5
+300,High-risk AI system market conformity,5
+268,NON-SUBSTANTIVE: administrative fine amounts,10
+43,NON-SUBSTANTIVE: document headers,8
+140,Provider and user obligations for AI safety,15
+317,Market placement obligations for high-risk AI systems,34
+291,NON-SUBSTANTIVE: administrative penalty amounts,5
+199,Obligations of high-risk AI system users,7
+311,Requirements for high-risk AI systems,10
+163,Provider responsibility for product compliance,14
+177,Right to explanation of AI-based decisions,14
+157,Transparency of AI-generated content,17
+316,Provider obligations for high-risk AI systems,13
+275,Provider obligations for high-risk AI systems,13
+236,High-risk AI market placement requirements,8
+182,Deployer obligations for high-risk AI systems,11
+310,Obligations of high-risk AI system providers,8
+186,NON-SUBSTANTIVE: derogation clause translations,10
+276,Responsibilities along the AI value chain,5
+303,NON-SUBSTANTIVE: administrative fines provisions,16
+158,Post-market monitoring and incident reporting,5
+277,AI Office supervisory and enforcement powers,5
+87,NON-SUBSTANTIVE: EU AI Act scope clauses,13
+203,AI as safety components in product regulation,18
+173,Right to explanation of AI decisions,6
+30,NON-SUBSTANTIVE: definitions article,10
+117,NON-SUBSTANTIVE: scope clause boilerplate,11
+282,NON-SUBSTANTIVE: AI Office enforcement powers,20
+196,NON-SUBSTANTIVE: EU AI Act recital (Commission conformity assessments),8
+239,General-purpose AI models with systemic risk,8
+312,Distributor obligations for high-risk AI compliance,8
+244,Market placement obligations for high-risk AI systems,9
+127,Military and national security AI exemption,9
+126,Military and national security exemption,11
+202,Market surveillance and product withdrawal for risky AI systems,5
+154,Transparency obligations for AI providers and deployers,8
+149,Transparency obligations for AI deployers,15
+294,High-risk AI conformity presumption,7
+245,NON-SUBSTANTIVE: administrative penalty provisions,8
+67,Transparency obligations for AI systems,7
+155,Transparency obligations for AI systems,6
+269,Conformity assessment for high-risk AI systems,9
+141,"Military, defence and national security exemption",30
+58,Prohibited AI practices under the EU AI Act,55
+88,AI in cross-border law enforcement cooperation,36
+251,NON-SUBSTANTIVE: boilerplate penalty clause,12
+304,Harmonised standards and conformity presumption,5
+174,Right to explanation of AI decisions,7
+305,High-risk AI system market requirements,8
+250,Fines for GPAI model providers,10
+297,High-risk AI system classification,10
+270,Importer and distributor obligations for high-risk AI,13
+274,Cybersecurity requirements for high-risk AI systems,6
+325,Adequacy of existing laws for AI,14
+190,Market placement of high-risk AI systems,9
+9,AI value chain obligations,5
+322,Ethical principles for trustworthy AI,82
+152,Disclosure of AI interaction to users,10
+200,Obligations of high-risk AI deployers,8
+302,NON-SUBSTANTIVE: administrative penalty amounts,8
+55,NON-SUBSTANTIVE: boilerplate exception clause,10
+21,NON-SUBSTANTIVE: boilerplate clause,30
+179,Automated decision-making under GDPR Article 22,15
+145,NON-SUBSTANTIVE: transitional provisions for existing AI systems,18
+106,Obligations of AI market actors,5
+309,High-risk AI system market placement obligations,5
+315,EU database registration of high-risk AI systems,12
+195,Free movement of compliant high-risk AI systems,8
+115,Extraterritorial scope of AI regulation,10
+308,Market placement obligations for high-risk AI systems,27
+264,Obligations of product manufacturers,5
+10,Principle-based requirements for AI systems,9
+82,NON-SUBSTANTIVE: EU AI Act subject clauses,10
+247,Provider obligations for high-risk AI systems,5
+35,Regulatory sandboxes for AI experimentation,16
+118,NON-SUBSTANTIVE: scope clause boilerplate,12
+284,NON-SUBSTANTIVE: multilingual article headers,8
+279,NON-SUBSTANTIVE: administrative fines provisions,8
+191,EU AI Act as comprehensive framework,76
+136,Military and national security exemption,7
+52,NON-SUBSTANTIVE: boilerplate exceptions clause,9
+323,Trustworthy AI requirements framework,12
+242,NON-SUBSTANTIVE: procedural monitoring clause,6
+295,NON-SUBSTANTIVE: market surveillance enforcement boilerplate,14
+287,Administrative fines for AI Act violations,15
+1,NON-SUBSTANTIVE: boilerplate support clause,12
+40,NON-SUBSTANTIVE: procedural enforcement powers,16
+128,"Military, defence and national security exemption",20
+240,General-purpose AI provider obligations,6
+18,NON-SUBSTANTIVE: EU AI Act recitals on harmonisation,15
+121,NON-SUBSTANTIVE: multilingual boilerplate clause,5
+91,Open-source exemptions for general-purpose AI models,5
+42,Prohibited AI practices,5
+258,General-purpose AI model provider obligations,17
+187,NON-SUBSTANTIVE: generic calls for AI regulation,5
+243,Enforcement fines for general-purpose AI providers,7
+49,Prohibited AI practices under the AI Act,33
+29,Personal data protection obligations for AI,6
+138,Military and national security exemption,13
+150,Systemic risk obligations for general-purpose AI models,5
+114,EU AI Act risk-based requirements,14
+233,NON-SUBSTANTIVE: document headers,12
+116,NON-SUBSTANTIVE: scope of application clause,6
+31,NON-SUBSTANTIVE: recital boilerplate on AI risks,5
+6,NON-SUBSTANTIVE: regulatory purpose recitals,5
+103,Open-source AI exemption,14
+28,Fundamental rights impact assessment,5
+78,NON-SUBSTANTIVE: scope exemption clause,6
+178,Right to explanation of automated decisions,23
+296,Administrative fines under the AI Act,7
+256,NON-SUBSTANTIVE: AI Office enforcement powers,10
+210,Market surveillance authority compliance assessments,11
+143,AI risk governance frameworks,10
+248,Provider obligations for high-risk AI systems,5
+139,Military and national security AI exemption,8
+144,Risk assessment criteria for high-risk AI systems,14
+27,AI-driven regulatory compliance automation,42
+131,NON-SUBSTANTIVE: scope exclusions for R&D,5
+113,Prohibited practices and high-risk AI requirements,7
+125,Research and development exemption scope,6
+70,AI regulatory sandboxes,12
+39,Human oversight of high-risk AI systems,8
+79,NON-SUBSTANTIVE: scope exemption for personal use,12
+38,Law enforcement exemptions for biometric AI,8
+85,NON-SUBSTANTIVE: provider compliance obligation boilerplate,8
+148,Transitional rules for existing high-risk AI,5
+134,Scientific research exemption from AI rules,15
+293,NON-SUBSTANTIVE: multilingual duplicate legal text,6
+130,"Military, defence and national security exclusion",9
+69,Regulatory sandboxes for AI innovation,7
+142,Military AI exemption,5
+32,Placing AI systems on the market,5
+124,NON-SUBSTANTIVE: scope exemption for R&D,14
+183,NON-SUBSTANTIVE: multilingual boilerplate,10
+223,AI Office market surveillance role,5
+92,NON-SUBSTANTIVE: multilingual duplicate clause,8
+301,Corrective actions and product recalls,6
+111,Extraterritorial application of AI rules,10
+53,AI's impact on human rights,24
+86,NON-SUBSTANTIVE: provider compliance obligation boilerplate,12
+198,AI ethics principles and codes,11
+90,Open-source AI exemption,8
+7,Competition law and AI,17
+123,NON-SUBSTANTIVE: scope of application clause,6
+97,NON-SUBSTANTIVE: procedural exemption clause,12
+4,AI literacy obligations and compliance burden,13
+65,Prohibited manipulative AI practices,15
+215,Safety of non-high-risk AI products,7
+132,Research and development exemption,11
+289,Conformity assessment of high-risk AI systems,7
+271,Provider responsibility for high-risk AI systems,7
+74,AI regulatory sandboxes,8
+56,NON-SUBSTANTIVE: boilerplate exception clause,5
+36,Balancing innovation and regulation,27
+232,NON-SUBSTANTIVE: AI Office supervisory jurisdiction,6
+307,High-risk AI third-party supplier agreements,11
+34,Remedies and compensation for AI harm,24
+12,EU harmonised AI rules and internal market,17
+151,Adaptive regulation of fast-evolving AI,15
+135,NON-SUBSTANTIVE: scope exclusion clause,11
+278,NON-SUBSTANTIVE: administrative penalty amounts,8
+133,"Military, defense and national security exemptions",6
+100,Workplace AI monitoring and privacy,9
+175,Right to explanation of AI decisions,16
+171,Automated decision-making and profiling rights,12
+194,AI Office oversight and enforcement powers,12
+137,Military and national security exemption,7
+46,Research exemptions for prohibited AI practices,13
+23,NON-SUBSTANTIVE: procedural rights cross-reference,7
+280,AI-caused harms taxonomy,5
+234,NON-SUBSTANTIVE: enforcement procedure boilerplate,6
+45,Prohibited AI practices and consumer protection,9
+89,AI use in international law enforcement cooperation,5
+108,NON-SUBSTANTIVE: extraterritorial scope recital,6
+105,Penalties for misclassifying high-risk AI,28
+51,Transparency obligations for AI deployers,6
+225,Market surveillance of large online platforms,8
+224,NON-SUBSTANTIVE: AI Office jurisdictional allocation,11
+66,Prohibited AI generating intimate imagery,7
+164,AI governance in legal practice,12
+257,NON-SUBSTANTIVE: EU AI Office monitoring provisions,17
+16,Risk-based approach to AI regulation,15
+214,Administrative fines and enforcement penalties,12
+161,AI in public benefits and social services,14
+84,NON-SUBSTANTIVE: multilingual recital boilerplate,5
+15,AI actors and lifecycle responsibilities,6
+254,NON-SUBSTANTIVE: multilingual article headers,8
+272,Ethics of AI in legal practice,27
+237,NON-SUBSTANTIVE: institutional cooperation clauses,5
+212,NON-SUBSTANTIVE: enforcement commitments procedure,14
+159,Fundamental rights impact of high-risk AI,7
+184,NON-SUBSTANTIVE: procedural deadline clause,7
+68,Regulatory sandboxes for AI,8
+107,Extraterritorial scope of AI rules,11
+112,NON-SUBSTANTIVE: cross-reference boilerplate,10
+37,NON-SUBSTANTIVE: regulatory sandbox fine exemption,16
+259,NON-SUBSTANTIVE: enforcement penalty provisions,8
+147,NON-SUBSTANTIVE: retroactive application clause,16
+33,AI regulatory sandboxes,7
+62,Regulatory sandboxes for AI,5
+101,AI frameworks for legal practice,9
+227,NON-SUBSTANTIVE: EU AI Office enforcement cooperation,18
+129,Military and national security AI exemption,7
+193,NON-SUBSTANTIVE: designation of market surveillance authorities,5
+222,NON-SUBSTANTIVE: AI Office enforcement powers,5
+110,NON-SUBSTANTIVE: procedural monitoring clauses,10
+253,Administrative fines under the AI Act,9
+24,High-risk AI classification exceptions,6
+93,NON-SUBSTANTIVE: EU AI Act boilerplate,17
+241,NON-SUBSTANTIVE: AI Office oversight recitals,9
+76,AI regulatory sandboxes,6
+99,AI in migration and fundamental rights,16
+238,AI Office oversight of general-purpose models,8
+321,Comparative AI regulation across jurisdictions,9
+64,AI regulatory sandboxes and supervisory powers,5
+120,NON-SUBSTANTIVE: cross-reference boilerplate,5
+96,NON-SUBSTANTIVE: procedural carve-out clause,6
+80,Regulatory sandboxes for AI testing,22
+25,Automated regulatory compliance checking,5
+102,NON-SUBSTANTIVE: scope exclusion clauses,9
+221,AI supervision by financial regulators,16
+14,NON-SUBSTANTIVE: Commission implementation guidelines clause,9
+166,NON-SUBSTANTIVE: EU harmonization boilerplate,10
+83,Bias detection and correction in high-risk AI,6
+205,AI Office enforcement coordination,11
+160,AI use by law enforcement authorities,9
+165,Fundamental rights impact assessments,11
+47,AI in migration and border control,6
+48,Prohibited AI scoring practices,8
+192,EU AI Act's global influence,5
+156,NON-SUBSTANTIVE: application scope provisions,5
+13,AI governance framework and coordination,7
+168,Notification of high-risk AI use to individuals,14
+98,Fundamental rights and AI transparency,10
+73,AI regulatory sandboxes,18
+262,NON-SUBSTANTIVE: AI Office enforcement powers,14
+181,Commission enforcement coordination under AI Act,5
+231,NON-SUBSTANTIVE: EU AI Office powers clause,10
+22,NON-SUBSTANTIVE: EU AI Act review clauses,13
+265,NON-SUBSTANTIVE: enforcement inspection powers,9
+60,NON-SUBSTANTIVE: regulatory sandbox supervision clauses,15
+226,NON-SUBSTANTIVE: supervisory authority designation clauses,19
+229,EU AI Office supervision of general-purpose AI,5
+11,Trust and incentives for AI regulation,7
+252,NON-SUBSTANTIVE: AI Office enforcement powers,5
+63,Prohibited uses: non-consensual intimate imagery,12
+208,NON-SUBSTANTIVE: procedural enforcement coordination clauses,6
+188,Market surveillance authorities for high-risk AI,21
+216,NON-SUBSTANTIVE: procedural enforcement clauses,26
+266,NON-SUBSTANTIVE: AI Office inspection powers,6
+104,Medical and safety exemptions from AI prohibitions,5
+109,NON-SUBSTANTIVE: procedural monitoring clauses,14
+185,NON-SUBSTANTIVE: procedural deadline clause,15
+61,AI regulatory sandboxes and data protection authorities,5
+146,Compliance mechanisms for general-purpose AI providers,9
+246,NON-SUBSTANTIVE: penalties and sanctions provisions,63
+71,Regulatory sandboxes for AI,13
+197,NON-SUBSTANTIVE: institutional coordination boilerplate,6
+189,Market surveillance of high-risk AI systems,14
+219,NON-SUBSTANTIVE: procedural commitments clause,5
+319,AI ethics principles and practice gap,5
+180,Fundamental rights authorities' access to AI documentation,9
+220,AI oversight in financial services,6
+54,Prohibited manipulative AI practices,7
+172,Market surveillance of high-risk AI systems,6
+260,NON-SUBSTANTIVE: administrative cost recovery clause,8
+44,Harmful manipulative AI practices,11
+19,Voluntary codes of conduct,9
+283,NON-SUBSTANTIVE: administrative cooperation boilerplate,6
+218,NON-SUBSTANTIVE: EU AI Act boilerplate,10
+3,Liability in AI regulatory sandboxes,5
+213,NON-SUBSTANTIVE: administrative penalties boilerplate,6
+81,Compliance assessment and auditing of AI systems,5
+228,NON-SUBSTANTIVE: AI Office enforcement cooperation,12
+170,Notification of high-risk AI use to individuals,6
+314,NON-SUBSTANTIVE: notified bodies conformity assessment,11
+26,NON-SUBSTANTIVE: procedural fallback clause,6
+206,Market surveillance and corrective measures,15
+167,NON-SUBSTANTIVE: procedural enforcement clauses,8
+59,NON-SUBSTANTIVE: regulatory sandbox supervision clauses,8
+72,Regulatory sandboxes and SME support,11
+267,NON-SUBSTANTIVE: AI Office enforcement cooperation,8
+162,Fundamental rights impact assessment,5
+169,Market surveillance of high-risk AI,6
+209,NON-SUBSTANTIVE: procedural market surveillance clause,5
+5,NON-SUBSTANTIVE: application dates of AI Act prohibitions,9
+94,NON-SUBSTANTIVE: procedural clause on harmonised standards,5
+207,NON-SUBSTANTIVE: cross-reference boilerplate,12
+57,Deepfakes and synthetic media generation,8
+204,Market surveillance and corrective measures,14
+255,Provider responsibility for high-risk AI systems,5
+211,AI Office enforcement and market surveillance,8
+0,Risk-based approach to AI regulation,5
+230,NON-SUBSTANTIVE: administrative fine criteria,5
+50,Prohibited manipulative AI systems,9
+217,NON-SUBSTANTIVE: procedural enforcement clauses,6
+235,NON-SUBSTANTIVE: procedural enforcement clauses,5
+75,Regulatory sandboxes for AI innovation,5
+8,Public trust and AI regulatory design,5
+263,Administrative fines for AI Act violations,5
+2,AI in public administration,7
+261,Market surveillance of high-risk AI systems,7
+201,NON-SUBSTANTIVE: market surveillance enforcement boilerplate,5
+95,NON-SUBSTANTIVE: procedural boilerplate,9
+17,Voluntary codes of conduct for non-high-risk AI,5
+20,Voluntary codes of conduct for non-high-risk AI,13
