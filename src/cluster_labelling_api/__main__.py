@@ -74,7 +74,7 @@ if __name__ == "__main__":
 
         """
     
-    cluster_descriptions = LLM_cluster_label(labels=clusters, original_chunks=texts, instruction=prompt, model="Qwen/Qwen3-14B", max_tokens=64)
+    cluster_descriptions = LLM_cluster_label(clusters, texts, _RCP_API_KEY, instruction=prompt)
 
     
 

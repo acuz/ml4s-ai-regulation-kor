@@ -8,12 +8,6 @@ from collections import Counter, defaultdict
 import matplotlib.pyplot as plt
 import time
 from tqdm import tqdm
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from transformers import set_seed
-from src.config import RANDOM_SEED
-
-set_seed(RANDOM_SEED)
 
 def dimensionality_reduction(embeddings, final_components = 5, method = "PCA", perplexity = 30):
     '''
@@ -32,12 +26,12 @@ def dimensionality_reduction(embeddings, final_components = 5, method = "PCA", p
     embeddings = np.array(embeddings)
     if method == "PCA":
 
-        pca = sklearn.decomposition.PCA(n_components=final_components, random_state=RANDOM_SEED)
+        pca = sklearn.decomposition.PCA(n_components=final_components)
         reduced_embeddings = pca.fit_transform(embeddings)
 
     elif method == "t-SNE":
 
-        tsne = sklearn.manifold.TSNE(final_components, perplexity = perplexity, random_state=RANDOM_SEED)
+        tsne = sklearn.manifold.TSNE(final_components, perplexity = perplexity)
         reduced_embeddings = tsne.fit_transform(embeddings)
 
     return reduced_embeddings
@@ -114,58 +108,70 @@ def display_clusters(labels, original_chunks, n_examples = 5, show = True):
     return cluster_dict
             
 
-def LLM_cluster_label(labels, original_chunks,
-                      instruction="", max_tokens=10_000,
-                      model="Qwen/Qwen3-14B",
-                      max_char=5000):
+def LLM_cluster_label(labels, original_chunks, api_key, instruction = "", max_tokens = 10000, model = "zai-org/GLM-5.3-Flash",
+                     temperature = 0.1, max_char = 5000):
+    '''
+    Returns a description of clusters done by a LLM, using the EPFL inference service
 
-    tokenizer = AutoTokenizer.from_pretrained(model)
+    Parameters:
+    labels: a list of cluster labels for each original chunk
+    original_chunks: a list of original string chunks from which embeddings were later calculated
+    api_key: API key for the RCP AI as a Service portal
+    instruction: prompt for the LLM, which will be put before the cluster text
+    max_length: int, maximum number of characters in each cluster (to limit the LLM token usage)
+    model: model that will be used for labelling, "zai-org/GLM-5.3-Flash" or "epfl-aiaas/small"
+    temperature: float, temperature of the model
 
-    llm = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, device_map="cuda").eval()
+    Output:
+    result: dict with key of cluster_id and a value of cluster description
+    '''
 
-    cluster_dict = display_clusters(labels, original_chunks, show=False)
-    cluster_dict.pop(-1, None)
+    cluster_dict = display_clusters(labels, original_chunks, show = False)
     cluster_description_dict = {}
-
-    for cluster_id, chunks in tqdm(cluster_dict.items(), desc="Labelling clusters"):
+    
+    for cluster_id, chunks in tqdm(cluster_dict.items(), desc='Labelling clusters'):
 
         chunks_together = ""
         for chunk in chunks:
             chunks_together += str(chunk) + "\n"
 
-        messages = [
-            {"role": "system", "content": instruction},
-            {
-                "role": "user",
-                "content": f"These chunks are the basis for description: \n {chunks_together}"[:max_char]
-            }
-        ]
+        request_body = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": instruction},
+                {
+                    "role": "user",
+                    "content": f"These chunks are the basis for description: \n {chunks_together}"[:max_char],
+                },
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+                
+        }
 
-        prompt = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=False
-        )
-
-        inputs = tokenizer(
-            prompt,
-            return_tensors="pt",
-            add_special_tokens=False
-        ).to(llm.device)
-
-        with torch.inference_mode():
-            output = llm.generate(
-                **inputs,
-                max_new_tokens=max_tokens,
-                do_sample=False
+        if model == "zai-org/GLM-5.3-Flash":
+            request_body["reasoning_effort"] = "low"
+        
+        for _ in range(5):
+            response = requests.post(
+                "https://inference.rcp.epfl.ch/v1/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=request_body,
+                timeout=120,
             )
 
-        corrected = tokenizer.decode(
-            output[0][inputs.input_ids.shape[1]:],
-            skip_special_tokens=True
-        ).strip()
+            if response.status_code != 429:
+                break
+
+            wait = int(response.headers.get("Retry-After") or 60) + 5
+            print(f"Rate limited. Retrying in {wait}s...", flush=True)
+            time.sleep(wait)
+        
+        response.raise_for_status()
+        payload = response.json()
+     
+        corrected = payload["choices"][0]["message"]["content"].strip()
 
         cluster_description_dict[cluster_id] = corrected
-
+        time.sleep(6)
     return cluster_description_dict
